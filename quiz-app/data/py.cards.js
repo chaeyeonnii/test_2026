@@ -43,5 +43,53 @@ filename = "{year}-{month}-{day}.txt".format(**date_info)`,a:"'2020-01-01.txt'",
   {c:17,q:"sep 기준으로 문자열을 나눠 리스트로 만드는 메서드는?",a:"split(sep)",e:"생략하면 빈칸 기준."},
   {c:17,q:"'  a b'.split()과 split(' ')의 차이는?",a:"split(' ')은 빈 문자열('')이 생긴다",e:"split()은 연속 공백을 하나로 처리."},
   {c:17,q:"몇 번 있는지 세는 메서드는?",a:"count(str)",e:"find 왼쪽부터 처음 위치, rfind 오른쪽부터 처음 위치."},
-  {c:17,q:"문자열이 str로 시작/끝나는지 확인하는 메서드는?",a:"startswith · endswith",e:"True/False 반환."}
+  {c:17,q:"문자열이 str로 시작/끝나는지 확인하는 메서드는?",a:"startswith · endswith",e:"True/False 반환."},
+
+  // ── 18강 파일 읽기·쓰기 ──
+  {c:18,q:"파일을 여는 함수와 형식은?",a:"open(file, mode)",e:"Windows 경로는 \\를 \\\\로 쓰거나 /를 사용."},
+  {c:18,q:"open의 mode \"r\" · \"a\" · \"w\" · \"x\" 는?",a:"읽기(기본, 없으면 에러) · 추가(없으면 생성) · 쓰기(없으면 생성, 덮어씀) · 새 파일 생성(있으면 에러)",e:"read / append / write / create."},
+  {c:18,q:"파일을 닫는 메소드는?",a:"close()",e:"자동으로 닫히긴 하지만 프로그램 안에서 닫는 것이 원칙."},
+  {c:18,q:"파일의 전체 내용을 줄 단위 리스트로 읽는 메소드는?",a:"readlines()",e:"큰 파일은 메모리 부담 → for line in f: 또는 readline()."},
+  {c:18,q:"파일에서 한 줄만 읽는 메소드는?",a:"readline()",e:"빈 문자열이면 파일의 끝."},
+  {c:18,q:"큰 파일에서 단어 개수를 세는 메모리 절약 방식은?",a:"for line in f: 로 한 줄씩 읽어 line.lower().count(단어)를 합산",e:"wordcount2.py."},
+  {c:18,q:"대소문자 구분 없이 단어를 세려면?",a:"upper() 또는 lower()로 통일한 뒤 count()",e:"allwords.upper().count(\"DYNAMITE\") → 14."},
+  {c:18,q:"파일에 쓰는 메소드 두 가지는?",a:"write · writelines",e:"\"w\" 모드로 연 파일. fr.close(); fw.close()."},
+
+  // ── 19강 문자열 서식 ──
+  {c:19,q:"% 서식의 type: %s %d %f %c %o %x %% 는?",a:"문자열 · 정수 · 실수 · 문자 1개 · 8진수 · 16진수 · % 문자",e:"\"%s %d\" % (v1, v2)."},
+  {c:19,q:"format 메소드의 중괄호 인덱스는 어디서 시작하는가?",a:"0",e:"\"{1} {0}\".format(\"Sonata\", 2020) → 2020 Sonata. 같은 인덱스 반복 가능."},
+  {c:19,q:"%10d · %05d · %.2f · %5.2f 는?",a:"10칸 정수 · 5칸 0채움(30→00030) · 소수 2자리 · 전체 5칸·소수 2자리",e:"format: {0:4d} {0:04d} {2:5.2f}."},
+  {c:19,q:"\"%.3f\" % (5/3) 와 \"{:5.2f}\".format(5/3) 의 결과는?",a:"1.667 · ' 1.67'",e:""},
+  {c:19,q:"왼쪽 / 오른쪽 정렬 표기는? (% / format)",a:"%-10s, %10s / {:<10s}, {:>10s}",e:"% 서식은 − 부호, format은 <, >."},
+  {c:19,q:"이름으로 지정하는 서식 두 가지의 차이는?",a:"%: 딕셔너리 %(key)s (key에 따옴표) / format: name=value, {name} (따옴표 없음)",e:""},
+  {c:19,q:"천 단위 콤마 서식은?",a:"f'{var:,}'",e:"12345. → '12,345.0'."},
+
+  // ── 20강 자료구조 ──
+  {c:20,q:"스택과 큐는?",a:"스택: 나중에 들어온 값이 먼저 나감(LIFO) / 큐: 먼저 들어온 값이 먼저 나감(FIFO)",e:"스택 = 화물차 짐, 큐 = 줄서기."},
+  {c:20,q:"리스트로 스택 / 큐를 구현하는 out 메소드는?",a:"pop() / pop(0)",e:"in은 append. pop은 값을 반환·삭제 (인자 없으면 마지막)."},
+  {c:20,q:"튜플의 특징과 모양은?",a:"( ), 리스트와 유사하나 값 변경 불가 (t[1]=4 → 에러)",e:"t+t, t*2 = 연결·반복."},
+  {c:20,q:"원소가 1개인 튜플은 어떻게 만드는가?",a:"tpl = (0,)",e:"(0)은 수식 괄호로 해석되어 0."},
+  {c:20,q:"세트의 특징과 모양은?",a:"{ }, 원소 중복 불허, 집합 연산 가능",e:"{1,2,3,4,4} = {1,2,3,4}. set()으로 리스트·튜플을 변환."},
+  {c:20,q:"세트 메소드: 추가 / 삭제 / 비우기 / 여러 개 추가?",a:"add / remove·discard / clear / update",e:"remove는 없는 값이면 에러, discard는 에러 없음."},
+  {c:20,q:"합집합·교집합·차집합의 메소드와 연산자는?",a:"union | , intersection & , difference -",e:"s1={2..7,10,11}, s3={1,3,5,7,9} → 교집합 {3,5,7}, 차집합 {2,4,6,10,11}."},
+
+  // ── 21강 딕셔너리 · deque · OrderedDict · sorted ──
+  {c:21,q:"딕셔너리의 구성과 key 조건은?",a:"key:value 짝, { }, key는 중복 불가",e:"c_code['Korea'] → 82."},
+  {c:21,q:"keys() · values() · items() 는?",a:"key들 · value들 · (key, value) 짝들",e:"for k, v in d.items():"},
+  {c:21,q:"collections를 import 하는 두 가지 방식은?",a:"import collections as cln (cln.deque) / from collections import deque (deque)",e:"deque · OrderedDict · defaultdict · Counter · namedtuple."},
+  {c:21,q:"deque의 특징은?",a:"스택·큐·circular array, pop()은 마지막 원소만, appendleft·popleft로 앞쪽",e:"circular array = 마지막 원소 다음이 첫 번째."},
+  {c:21,q:"deque([4,3,2,1,0]).rotate(2) 결과와 되돌리는 법은?",a:"deque([1,0,4,3,2]) / rotate(-2)",e:""},
+  {c:21,q:"OrderedDict란?",a:"입력한 순서를 기억하는 딕셔너리",e:"일반 딕셔너리는 순서가 다를 수 있음."},
+  {c:21,q:"sorted 함수의 형식과 reverse는?",a:"sorted(iterable, key=None, reverse=False) / reverse=True가 내림차순",e:"슬라이드 문구와 반대로 적혀 있어도 실제는 True=내림차순(예제 500,300,200,100)."},
+  {c:21,q:"딕셔너리를 key 기준 / value 기준으로 정렬하려면?",a:"sorted(d.items(), key=…) — key 기준은 item[0], value 기준은 item[1] 반환 함수",e:"OrderedDict(sorted(...)).items()로 순서 유지."},
+
+  // ── 22강 defaultdict · Counter · namedtuple · lambda ──
+  {c:22,q:"defaultdict란?",a:"key가 없을 때 반환할 값(함수)을 지정하는 딕셔너리",e:"defaultdict(lambda: 0)은 빈도수 세기에 유용."},
+  {c:22,q:"Counter란?",a:"시퀀스 값의 빈도를 딕셔너리로 반환 (빈도 큰 순서로 출력)",e:"Counter(list('collections')) → c:2 o:2 l:2 e:1 ..."},
+  {c:22,q:"텍스트의 단어 빈도를 구하는 한 줄은?",a:"cln.Counter(text.lower().split())",e:"콤마·괄호 등 특수문자는 고려하지 않음."},
+  {c:22,q:"Counter 연산: dd(red3,blue4) + cc(red4,blue3) / dd − cc ?",a:"red 7, blue 7 / blue 1",e:"뺄셈에서 0 이하는 사라짐. subtract는 원본 갱신. elements()로 펼침."},
+  {c:22,q:"Counter를 만드는 두 방식은?",a:"Counter({'red':4,'blue':3}) · Counter(red=3, blue=4)",e:""},
+  {c:22,q:"namedtuple이란?",a:"이름 붙은 속성(.x .y .z)을 가진 tuple 개체, 값 변경 불가",e:"Point = namedtuple('Point', 'x, y z'). 거리 (0,0,0)-(1,1,1) = 1.732…"},
+  {c:22,q:"lambda 함수란?",a:"이름 없는 작은 함수: lambda arguments : expression",e:"lambda: 0 → 0 반환, lambda t: t[1] → 두 번째 값."},
+  {c:22,q:"단어 빈도 LAB의 핵심 흐름은?",a:"defaultdict(lambda:0) → readline 루프로 lower().split() 단어마다 +=1 → OrderedDict(sorted(items, key=lambda t:t[1], reverse=True))",e:"결과 the 33, i'm 14, so 14, and 14, up 13 …"}
 ];
