@@ -842,16 +842,17 @@ window.BANK = [];
   // 요약 — 챕터별 핵심 정리, 챕터로 바로 이동·그 챕터 문제 풀기
   function renderNotes() {
     const b = SUBJ[view.id], cfg = getCfg(b.id);
-    const keys = Object.keys(b.notes);
+    const keys = Object.keys(Object.assign({}, b.notesHtml || {}, b.notes)).sort(function (x, y) { return x - y; });
     let h = '<div class="bar"><button class="icon-btn" id="back" type="button" aria-label="뒤로">' + ICON.back + '</button><h1>' + esc(b.name) + '</h1></div>' + tabs("notes");
     h += '<div class="chips jump">' + keys.map(function (c) { return '<button class="chip" type="button" data-jump="' + c + '">' + c + '장</button>'; }).join("") + '</div><div class="stack">';
     const detail = b.notesHtml || {};
     keys.forEach(function (c) {
       const n = b.qs.filter(function (q) { return String(q.c) === c; }).length;
-      const bullets = '<ul>' + b.notes[c].map(function (t) { return "<li>" + fmtNote(t) + "</li>"; }).join("") + '</ul>';
+      const bullets = '<ul>' + (b.notes[c] || []).map(function (t) { return "<li>" + fmtNote(t) + "</li>"; }).join("") + '</ul>';
       h += '<section class="card note" id="note-' + c + '"><h3>' + esc(c + "장 " + b.chapters[c]) + '</h3>';
       // 상세 요약(요약정리 HTML에서 가져온 것)이 있으면 그것을 보여 주고, 짧은 핵심 정리는 접어 둔다
-      if (detail[c]) h += '<details class="nquick"><summary>핵심만 빠르게 보기</summary>' + bullets + '</details><div class="ndoc">' + detail[c] + '</div>';
+      if (detail[c] && !(b.notes[c] || []).length) h += '<div class="ndoc">' + detail[c] + '</div>';
+      else if (detail[c]) h += '<details class="nquick"><summary>핵심만 빠르게 보기</summary>' + bullets + '</details><div class="ndoc">' + detail[c] + '</div>';
       else h += bullets;
       h += (n ? '<button class="link" type="button" data-solve="' + c + '">이 챕터 문제 풀기 (' + n + '문제) →</button>' : "") + '</section>';
     });
