@@ -351,7 +351,12 @@ window.BANK = [];
     const c = state.cfg[id] || {};
     return {
       ch: Array.isArray(c.ch) ? c.ch.filter(function (x) { return b.chapters[x]; }) : chapterKeys(b),
-      types: Array.isArray(c.types) && c.types.length ? c.types : ["ox", "mc", "sa", "bl"],
+      // 이 과목에 실제로 있는 유형만 남긴다 (저장된 설정에 없는 유형만 있으면 전체 유형)
+      types: (function () {
+        const have = ["ox", "mc", "sa", "bl"].filter(function (t) { return b.qs.some(function (q) { return q.t === t; }); });
+        const mine = Array.isArray(c.types) ? c.types.filter(function (t) { return have.indexOf(t) >= 0; }) : [];
+        return mine.length ? mine : have;
+      })(),
       scope: c.scope || "all",
       // 0 = 전부. `c.n || 10`으로 쓰면 0이 10으로 바뀌므로 숫자인지로 판단한다
       n: typeof c.n === "number" ? c.n : 10
@@ -444,8 +449,13 @@ window.BANK = [];
 
     // 설정
     const typeCount = function (t) { return b.qs.filter(function (q) { return q.t === t && cfg.ch.indexOf(String(q.c)) >= 0; }).length; };
-    h += '<section class="card"><div class="row"><span class="label">문제 유형</span><div class="chips">' +
-      ["ox", "mc", "sa", "bl"].map(function (t) { return '<button class="chip" type="button" data-type="' + t + '" aria-pressed="' + (cfg.types.indexOf(t) >= 0) + '">' + TYPE[t] + '<small>' + typeCount(t) + '</small></button>'; }).join("") + '</div></div>';
+    // 문제가 하나도 없는 유형(예: 전부 단답형인 과목의 OX·객관식)은 선택지에서 숨긴다
+    const usedTypes = ["ox", "mc", "sa", "bl"].filter(function (t) { return b.qs.some(function (q) { return q.t === t; }); });
+    h += '<section class="card">';
+    if (usedTypes.length >= 1) {
+      h += '<div class="row"><span class="label">문제 유형</span><div class="chips">' +
+        usedTypes.map(function (t) { return '<button class="chip" type="button" data-type="' + t + '" aria-pressed="' + (cfg.types.indexOf(t) >= 0) + '">' + TYPE[t] + '<small>' + typeCount(t) + '</small></button>'; }).join("") + '</div></div>';
+    }
     h += '<div class="row"><span class="label">범위</span><div class="chips">' +
       [["all", "전체"], ["new", "안 푼 문제"], ["wrong", "틀린 문제"], ["star", "★ 빈출"]].map(function (x) { return '<button class="chip" type="button" data-scope="' + x[0] + '" aria-pressed="' + (cfg.scope === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="row"><span class="label">문제 수</span><div class="chips">' +
